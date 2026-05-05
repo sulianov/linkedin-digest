@@ -1,0 +1,92 @@
+# LinkedIn Job Digest Configuration
+# Copy this file to config.yaml and fill in your values.
+
+gmail:
+  # LinkedIn alert emails come from this sender
+  sender_filter: "jobalerts-noreply@linkedin.com"
+  # How many hours back to look for emails
+  lookback_hours: 24
+  # Max emails to process per run
+  max_emails: 50
+
+analysis:
+  # Claude model to use
+  model: "claude-sonnet-4-20250514"
+  # Max tokens for analysis response
+  max_tokens: 1500
+  # Minimum relevance score (0-100) to include in digest
+  min_score: 40
+  # Max jobs to include in Telegram digest
+  max_digest_jobs: 15
+
+scoring:
+  # Weights for scoring dimensions (must sum to 100)
+  weights:
+    role_fit: 25          # How well the role matches target role types
+    technical_depth: 18   # Technical complexity and hands-on work
+    comp_potential: 18    # Likely compensation relative to your current salary
+    company_quality: 12   # Company reputation, growth stage, eng culture
+    career_trajectory: 12 # Growth potential, title progression
+    permit_feasibility: 15 # Likelihood of accepting candidate with your work authorization status
+
+  # Companies that get a scoring boost — customize to your preferences
+  target_companies:
+    tier_1:  # +15 bonus points
+      - Company A
+      - Company B
+    tier_2:  # +10 bonus points
+      - Company C
+      - Company D
+    tier_3:  # +5 bonus points
+      - Company E
+      - Company F
+
+telegram:
+  # Send even if no jobs found (as confirmation)
+  send_empty_digest: true
+  # Timezone for digest header (e.g. "America/Toronto", "America/New_York")
+  timezone: "America/Toronto"
+
+# Career profile — injected into LLM system prompt
+profile:
+  name: "Your Name"
+  current_role: "Your Current Role"
+  current_company: "Your Current Company"
+  current_salary: "$XXX,XXX, no bonus"   # used for comp benchmarking
+  location: "City, Province/State"
+  experience_years: 10
+  work_permit_status: "Citizen / PR / Work permit (describe your status)"
+
+  work_permit_context: >
+    Describe your work authorization situation here. This is injected into the
+    LLM prompt so it can assess permit feasibility for each role. Leave blank
+    or remove this field if not applicable.
+
+  career_progression:
+    - "Role 1"
+    - "Role 2"
+    - "Role 3"
+    - "Current Role"
+
+  core_strengths:
+    - "Strength 1"
+    - "Strength 2"
+    - "Strength 3"
+
+  target_roles:
+    - "Target Role Type 1"
+    - "Target Role Type 2"
+    - "Target Role Type 3"
+
+  priorities:
+    - "1. Your top priority"
+    - "2. Your second priority"
+    - "3. Your third priority"
+
+  key_framing: >
+    A 1-2 sentence framing of how you want the LLM to position you —
+    what makes your profile distinct and how to evaluate fit.
+
+  comp_benchmarks:
+    - "Company X: $range + equity"
+    - "Company Y: $range + bonus"
