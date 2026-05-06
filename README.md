@@ -1,7 +1,7 @@
 # LinkedIn Job Digest
 
 A local Mac app that monitors LinkedIn job alert emails in Gmail, analyzes them against your career profile using Claude AI, and delivers a scored daily digest via Telegram.
-
+![Screenshot](Screenshot_20260505-210413.png)
 ## Architecture
 
 ```
